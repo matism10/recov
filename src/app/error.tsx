@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { isSkewError, reloadOnce } from "@/lib/version-skew";
 import { EmptyState } from "@/app/ui-blocks";
 import { buttonPrimary, buttonSecondary } from "@/app/ui";
 
@@ -9,6 +10,9 @@ import { buttonPrimary, buttonSecondary } from "@/app/ui";
 // encabezado del club). En esta versión de Next la función se llama `retry`.
 export default function Error({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
   useEffect(() => {
+    // Server Action o chunk de un deploy anterior: recargar una vez; si ya se recargó
+    // hace poco, se muestra el error normal.
+    if (isSkewError(error) && reloadOnce()) return;
     console.error(error);
   }, [error]);
 

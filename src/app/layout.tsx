@@ -5,6 +5,7 @@ import { ClubHeaderNav, MobileNav, Sidebar } from "./sidebar";
 import { LegalGate } from "./legal-gate";
 import { NavTracker } from "./back-link";
 import { AnchorReveal } from "./search/anchor-reveal";
+import { VersionWatcher } from "./version-watcher";
 
 // Archivo: una sola familia para títulos, cuerpo y wordmark. Fuente variable con
 // eje de ancho: se usa semicondensada (font-stretch 87.5% en globals.css).
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
         {/* Barra inferior solo en celular y tablet (hasta lg). */}
         <MobileNav />
+        <VersionWatcher />
       </body>
     </html>
   );
